@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>WorldFramework.Unity.Jobs</name>
+  </assembly>
+  <members>
+    <member name="T:WorldFramework.Unity.Jobs.JobDueScanner">
+      <summary>仅并行筛选独立的整数期限。调用方显式选择后端及批大小，未设置生产阈值。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Jobs.JobDueScanner.#ctor(System.Boolean,System.Int32)">
+      <summary>选择是否请求 Burst，并校验调度粒度，原生缓冲按首次非空输入分配。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Jobs.JobDueScanner.Select(System.Int64[],System.Int64,System.Int32[])">
+      <summary>批量复制、调度并在首次读取前完成依赖，按原输入顺序归并命中项。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Jobs.JobDueScanner.Dispose">
+      <summary>由所属会话负责完成最后一次工作并释放所有原生容器。</summary>
+    </member>
+  </members>
+</doc>

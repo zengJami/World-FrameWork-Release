@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>WorldFramework.Contracts</name>
+  </assembly>
+  <members>
+    <member name="M:WorldFramework.Contracts.Arrays.Copy``1(``0[])">
+      <summary>复制数组容器，空输入统一为空数组。引用元素由调用方负责冻结。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Arrays.OrEmpty``1(``0[])">
+      <summary>为只读遍历返回原数组，缺省时复用空数组。</summary>
+    </member>
+    <member name="T:WorldFramework.Contracts.LifeRef">
+      <summary>Identifies one generation of an entry within its session.</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.#ctor(System.String,System.Int32,System.Int32)">
+      <summary>组合会话、入场号与生命代际，有效性由所属会话核查。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.Equals(WorldFramework.Contracts.LifeRef)">
+      <summary>仅当会话、入场号、生命代际完全一致时视为同一实体。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.Equals(System.Object)">
+      <summary>将装箱后的身份按相同的三元组规则比较。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.GetHashCode">
+      <summary>生成进程内集合用的散列值，不用于持久化。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.op_Equality(WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef)">
+      <summary>按完整代际身份判断相等。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.op_Inequality(WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef)">
+      <summary>任一身份分量改变即视为不同生命。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.LifeRef.ToString">
+      <summary>以与区域设置无关的格式展示会话和代际。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Identity.Key(System.Object[])">
+      <summary>逐段添加长度前缀，避免字段含分隔符时产生歧义。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Identity.Digest(System.String)">
+      <summary>按 UTF-8 计算稳定的 SHA-256 摘要，供定义与回放核对。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Identity.Missing(System.String)">
+      <summary>将空白字符串和空引用均视为缺少标识。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.IntField.Override(System.Int32)">
+      <summary>显式覆盖继承值，零也是有效的覆盖。</summary>
+    </member>
+    <member name="T:WorldFramework.Contracts.Result`1">
+      <summary>Expected failures are values. Access Value only after checking Ok.</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Result`1.Success(`0)">
+      <summary>封装已确认的返回值。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Result`1.Fail(WorldFramework.Contracts.ErrorCode,System.String)">
+      <summary>保留可判断的错误码及字段路径。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Result`1.FailureAs``1">
+      <summary>将失败透传为另一返回类型，禁止转换成功结果。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Result`1.ToString">
+      <summary>显示成功标记或错误码和原因。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Diagnostic.#ctor(System.String,System.String)">
+      <summary>记录草稿或运行输入中的问题字段及原因。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.Diagnostic.ToString">
+      <summary>将字段路径与说明合并供日志和面板显示。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.ValidationReport.Add(System.String,System.String)">
+      <summary>保留一条独立诊断，允许一次列出多个错误。</summary>
+    </member>
+    <member name="M:WorldFramework.Contracts.ValidationReport.ToString">
+      <summary>按发现顺序输出所有诊断，便于定位。</summary>
+    </member>
+  </members>
+</doc>

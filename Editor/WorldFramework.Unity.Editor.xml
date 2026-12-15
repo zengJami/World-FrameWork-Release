@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>WorldFramework.Unity.Editor</name>
+  </assembly>
+  <members>
+    <member name="T:WorldFramework.Unity.Editor.HistoryValue">
+      <summary>一条只读历史字段，使用十进制文本，不经过浮点数和当前资产重新解释。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.HistoryValue.Delta(WorldFramework.Unity.Editor.HistoryValue)">
+      <summary>仅在相同身份、字段、单位、数值格式都匹配时计算差额。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldHistory">
+      <summary>只读还原只消费基线和确认增量，不持有活动会话或执行器。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldHistory.Restore(System.Int32,System.Int32)">
+      <summary>从最近基线向前应用所有确认增量。批次号为 -1 时查看帧末，缺口不插值。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldHistory.Search(System.Int32,System.Int32,System.String,System.String,System.Nullable{System.Decimal},System.String,System.Int32)">
+      <summary>按真实记录的事实搜索阈值或事件，跳过未采集、拒绝及重送批次。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldHistory.Pin(System.Int32)">
+      <summary>为锁定游标建立单帧独立副本，即使滚动缓冲淘汰原段也能逐批还原。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldHistory.Export(System.Int32,System.Int32)">
+      <summary>导出区间自动补上前置基线，保留段号和缺口，离线查看无须运行游戏。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldHistory.Load(System.String)">
+      <summary>检查离线数据的格式、时序、基线和批内版本，拒绝不完整的记录链。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldProfilerWindow">
+      <summary>本地 Play Mode 逐帧历史。录制、浏览、游戏暂停三套状态互不驱动。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldProfilerWindow.Open">
+      <summary>供 WorldBody Inspector 和自动化验证获取同一调试窗口。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldProfilerWindow.Locate(WorldFramework.Unity.WorldBody)">
+      <summary>从实体 Inspector 定位完整生命，正在录制另一个会话时保留原记录。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldProfilerWindow.OpenHistory(System.String)">
+      <summary>校验历史后再切换到离线模式。读取失败时原窗口内容不变。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldRecordedDefinition">
+      <summary>离线查看当时发布的原始字段，不读取或替换项目里的同名资产。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecordedDefinition.Open(WorldFramework.Core.Definition,System.String)">
+      <summary>复制录制版本中实际生效的配置区，只展示与本类型相关的字段。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldRecorder">
+      <summary>只存在于 Editor。按需挂在提交观察口，不执行规则、不等待作业、不控制游戏时间。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.#ctor(WorldFramework.Core.WorldSession,WorldFramework.Unity.Editor.CaptureLevel,System.String,System.Func{System.Int32},System.Func{WorldFramework.Contracts.LifeRef,System.Int64},System.Int32,System.Int64,System.Int32)">
+      <summary>在首条提交前建立基线。帧号和绑定代次可注入，测试无须依赖真实帧率。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.Pause">
+      <summary>暂停只解除采集器，保留原观察者。游戏和时钟继续运行。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.Resume">
+      <summary>恢复时直接从当前确认值另起基线，不尝试还原中间未采集的变化。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.Frame(System.Int32)">
+      <summary>驱动器在无提交帧也会调用这里，保留零批次帧及变化的绑定代次。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.Recorded(WorldFramework.Core.WorldSession,System.String,WorldFramework.Contracts.Result{WorldFramework.Core.Receipt},System.Boolean,System.Int64)">
+      <summary>确认、重送、拒绝分别计数。仅首次成功确认才建立状态增量。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.ReservePins(System.Int64)">
+      <summary>锁定游标的独立副本计入同一预算，过大时保留原有选择。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldRecorder.Dispose">
+      <summary>仅解除自己的观察者，保留历史副本供停止游戏后只读浏览。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldBodyEditor.OnInspectorGUI">
+      <summary>非运行时编辑装配，运行时只读展示当前确认数据并提供历史定位。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldBodyEditor.RequiresConstantRepaint">
+      <summary>仅在运行且处于活动绑定时更新 Inspector 的只读值。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldDefinitionEditor">
+      <summary>定义库嵌入此 Inspector，避免为同一数据维护两套表单。</summary>
+    </member>
+    <member name="E:WorldFramework.Unity.Editor.WorldDefinitionEditor.DrawExtension">
+      <summary>宿主可按当前资产类型追加专用界面，仍使用同一 Undo 与序列化对象。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldDefinitionEditor.OnInspectorGUI">
+      <summary>显示只读身份、可撤销的配置项、升级差异和隔离试配入口。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldLibrary">
+      <summary>项目范围的五类定义库，直接复用资产 Inspector。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldLibrary.Open">
+      <summary>从 World 菜单或窗口菜单打开同一个定义库。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldLibrary.SelectAsset(WorldFramework.Unity.WorldDefinitionAsset)">
+      <summary>在现有窗口内定位一个草稿，允许 Inspector 与定义库共用选中项。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldCatalogEditor.OnInspectorGUI">
+      <summary>只读展示定义版本和摘要，已发布数据只能通过定义库替换。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldNodeDrawer">
+      <summary>嵌套节点统一显示稳定身份、显式参数类型和引用版本。编辑仅写入序列化属性。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldNodeDrawer.GetPropertyHeight(UnityEditor.SerializedProperty,UnityEngine.GUIContent)">
+      <summary>折叠和展开时使用与实际绘制相同的字段列表，支持嵌套数组动态增高。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldNodeDrawer.OnGUI(UnityEngine.Rect,UnityEditor.SerializedProperty,UnityEngine.GUIContent)">
+      <summary>稳定槽 ID 只读且可复制，定义引用允许手工填写项目命名的 ID。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldPreview">
+      <summary>所有试配都创建独立目录与会话，仅返回结果文本，不修改草稿和场景。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldPreview.Run(WorldFramework.Unity.WorldDefinitionAsset,WorldFramework.Unity.WorldDefinitionAsset[],System.String,System.Boolean)">
+      <summary>使用编辑器当前目录试配，资源与查询样本按每行“ID 值 单位”读取。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.Editor.WorldPublishing">
+      <summary>将资产查找、模板展开与原子发布集中于一个入口。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldPublishing.Drafts">
+      <summary>只读取项目 Assets 下的草稿，按路径排序以便复现重复 ID 等诊断。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldPublishing.Validate(System.Collections.Generic.IEnumerable{WorldFramework.Unity.WorldDefinitionAsset},WorldFramework.Contracts.ValidationReport,System.String)">
+      <summary>验证所有定义，输出可定位到资产和字段的诊断，不对原草稿做写入。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.Editor.WorldPublishing.Publish(WorldFramework.Unity.WorldDefinitionAsset[],WorldFramework.Unity.WorldCatalogAsset,System.String)">
+      <summary>校验全部通过后才替换目标资产，失败时已有目录仍可供当前会话使用。</summary>
+    </member>
+  </members>
+</doc>

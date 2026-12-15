@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>WorldFramework.Unity.Runtime</name>
+  </assembly>
+  <members>
+    <member name="T:WorldFramework.Unity.WorldBody">
+      <summary>场景视图只持有组件装配与会话句柄。实体数据及时钟均由会话维护。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldBody.CreateOwned(WorldFramework.Unity.WorldSessionDriver,System.Int32,WorldFramework.Unity.WorldEntityTemplate)">
+      <summary>为组件创建自有实体。只在首次连接时使用模板、局部覆盖和指定入场号。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldBody.BindExisting(WorldFramework.Unity.WorldSessionDriver,WorldFramework.Contracts.LifeRef)">
+      <summary>连接已有生命，跳过所有初始装配。外部生命永远不由此组件退场。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldBody.Snapshot">
+      <summary>只从当前主绑定的代际读取视图，拒绝过期订阅继续拉取。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldBody.Submit(System.String,WorldFramework.Contracts.LifeRef,WorldFramework.Core.DefinitionRef,System.Collections.Generic.IDictionary{System.String,WorldFramework.Core.Quantity},System.String,System.Nullable{System.Int64},System.String)">
+      <summary>以自己的生命提交输入，调用方可附带先前取得的绑定代次以拒绝迟到回调。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldBody.Release">
+      <summary>对象归池时显式调用。已转交给别的视图或外部持有的实体仅解除关联。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.WorldCatalogAsset">
+      <summary>只保存通过发布校验的值副本，不保留到可编辑草稿的引用。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldCatalogAsset.Open(WorldFramework.Core.CapabilityRegistry)">
+      <summary>重新装配时复核摘要。即使资产被外部修改也不能加载未确认内容。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldCatalogAsset.Definitions">
+      <summary>返回发布时的定义副本，供只读预览和版本定位使用。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldCatalogAsset.Publish(System.Collections.Generic.IEnumerable{WorldFramework.Core.Definition},WorldFramework.Core.CapabilityRegistry,System.String)">
+      <summary>仅编辑器允许替换目录内容。验证失败时完整保留旧版本。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.WorldDefinitionAsset">
+      <summary>单项草稿，五类 Inspector 与定义库直接编辑相同的序列化字段。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Initialize(WorldFramework.Core.DefinitionKind,System.String,WorldFramework.Unity.WorldDefinitionAsset,System.Boolean)">
+      <summary>从空白、独立副本或模板建立新身份，保留原槽 ID 及引用。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Section(WorldFramework.Core.DefinitionKind)">
+      <summary>提供该类型唯一生效的配置区，技能与攻击共用行动槽。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Mode(System.String)">
+      <summary>读取字段覆盖状态。空白定义直接使用本地字段，模板派生项默认继承。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.SetMode(System.String,WorldFramework.Contracts.FieldMode)">
+      <summary>只修改指定字段的覆盖标记，显式的零与禁用、未填分别保留。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Resolve">
+      <summary>检验模板链和版本锁，返回可独立发布的展开副本。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.PreviewUpgrade">
+      <summary>仅预览当前层的模板升级，上游仍须先完成自己的升级。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Upgrade">
+      <summary>将预览值写回本地草稿，保留所有局部覆盖与稳定身份。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldLoadout.Build(WorldFramework.Core.WorldCatalog,WorldFramework.Unity.WorldLoadout)">
+      <summary>合并初始模板与局部装配，同组重复 ID 报错，局部值可以显式覆盖为零。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.WorldServices">
+      <summary>宿主可在打开目录前为编辑和运行注册同一组能力，保持依赖单向。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldServices.Registry">
+      <summary>为每次发布或开局构建新清单，避免把运行实例保存在全局注册表。</summary>
+    </member>
+    <member name="T:WorldFramework.Unity.WorldSessionDriver">
+      <summary>主线程唯一推进点。按帧复制场景值，核心和后端均不接触 Unity 对象。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldSessionDriver.Open(WorldFramework.Core.WorldCatalog,WorldFramework.Core.IWorldInput,WorldFramework.Core.ICommitPolicy)">
+      <summary>启动新会话。缺省使用无内容目录与串行后端，也支持由宿主显式传入纯 C# 目录。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldSessionDriver.SampleScene">
+      <summary>支持宿主在离散逻辑步前主动重采样，不从后台线程读取场景。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldSessionDriver.BindingGeneration(WorldFramework.Contracts.LifeRef)">
+      <summary>查询只读绑定代次，零代表没有场景视图。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldSessionDriver.Read(WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef,System.Int32,System.String)">
+      <summary>读取采样值或转交宿主接口，方向、位置和阵营均明确区分单位。</summary>
+    </member>
+    <member name="M:WorldFramework.Unity.WorldSessionDriver.Close">
+      <summary>先通知调试采集收尾，再清空主绑定、场景样本和所有旧会话资源。</summary>
+    </member>
+  </members>
+</doc>

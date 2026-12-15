@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>WorldFramework.Rules</name>
+  </assembly>
+  <members>
+    <member name="T:WorldFramework.Rules.AttributeBreakdown">
+      <summary>本级属性的精确求值过程。父值已经按父级自身上下限钳制。</summary>
+    </member>
+    <member name="T:WorldFramework.Rules.AttributeSet">
+      <summary>属性图只保存定义和修正，当前资源余额独立于属性计算。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Copy">
+      <summary>为候选批次复制图及修正表，试算或回退不会写入原图。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Define(System.String,System.Decimal,System.Decimal,System.Decimal,System.String,System.Decimal)">
+      <summary>登记基础值、上下限和可选父属性，允许后续补齐父项。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.SetBase(System.String,System.Decimal)">
+      <summary>覆盖本实例基础值，保留父链、钳制范围和现有来源修正。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Set(System.String,System.String,System.String,WorldFramework.Rules.ModifierKind,System.Decimal)">
+      <summary>按属性、来源和稳定槽写入，重送相同组合只覆盖原值。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Remove(System.String,System.String,System.String)">
+      <summary>只删除匹配的那一笔贡献，多次撤销不会影响其他槽。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Read(System.String)">
+      <summary>读取最终钳制值，保持原有调用接口。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.Explain(System.String)">
+      <summary>先检查完整父链，再从根到叶按来源顺序计算并逐级钳制，返回本级拆解。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.DefinitionIndex.Build``1(``0[],System.Func{``0,System.String},System.String,WorldFramework.Contracts.ValidationReport)">
+      <summary>按序数索引定义，报告缺失与重复 ID，保留首条以继续验证。</summary>
+    </member>
+    <member name="M:WorldFramework.Rules.DefinitionIndex.Has``1(System.Collections.Generic.IDictionary{System.String,``0},System.String)">
+      <summary>排除空白 ID，再查询索引。</summary>
+    </member>
+  </members>
+</doc>
