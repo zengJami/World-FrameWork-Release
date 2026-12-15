@@ -1,7 +1,7 @@
 {
   "name": "com.world.framework",
   "displayName": "World-FrameWork (DLL)",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "unity": "2022.3",
   "repository": {
     "type": "git",
@@ -14,6 +14,13 @@
     "validation"
   ],
   "license": "UNLICENSED",
+  "samples": [
+    {
+      "displayName": "Jobs 扩展",
+      "description": "导入后确认安装可选的 Jobs 整数期限筛选扩展。含同版 UPM 包及使用示例，可从 World → Jobs 扩展重新打开。",
+      "path": "Samples~/Jobs"
+    }
+  ],
   "dependencies": {
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0"

@@ -1,16 +1,26 @@
 # World-FrameWork · Unity DLL 版
 
-适用于 Unity 2022.3。包含 Contracts、Rules、Core、Unity Runtime 和仅编辑器加载的 Unity Editor。此包不含源码和示例。
+适用于 Unity 2022.3。包含 Contracts、Rules、Core、Unity Runtime 和仅编辑器加载的 Unity Editor。Samples 提供可选的 Jobs 扩展。DLL 版不含框架源码和 QuickStart 示例。
 
-在 Window → Package Manager → + → Add package from git URL 中粘贴以下链接，点击 Add。
+## 安装与更新
 
-    https://github.com/zengJami/World-FrameWork-Release.git#v0.2.2
+在 **Window → Package Manager → + → Add package from git URL…** 粘贴下方地址，点击 **Add**。已用 `#v0.2.1` 等固定标签安装的项目也可这样切换一次，无需先卸载。
 
-需要 Jobs 批量筛选时，先装基础包，再添加以下链接。Unity 会解析 Collections 和 Burst 依赖。
+    https://github.com/zengJami/World-FrameWork-Release.git#main
 
-    https://github.com/zengJami/World-FrameWork-Release.git?path=/Extensions~/com.world.framework.jobs#v0.2.2
+今后选中 **World-FrameWork (DLL)**，点击右上角 **Update**，即可获取发行仓库 `main` 分支的最新提交。Unity 会在 `Packages/packages-lock.json` 记录实际安装的提交。请将此文件和 `Packages/manifest.json` 一起纳入版本管理。
 
-也可从 GitHub Releases 下载 .tgz，用 Add package from tarball 安装。升级时将两个包的版本保持一致。
+如需固定版本，将地址末尾的 `#main` 换为 `#v0.2.3` 等已发布标签。**Update** 只会检查所选标签。也可下载 GitHub Releases 的 `.tgz`，通过 **Add package from tarball** 安装。
+
+## 从 Samples 安装 Jobs 扩展
+
+1. 选中 **World-FrameWork (DLL)**，点击 **Samples → Jobs 扩展 → Import**。
+2. 确认后由 Package Manager 安装 **World-FrameWork Jobs (DLL)** 并解析 Collections 和 Burst 依赖。若已关闭提示，可从 **World → Jobs 扩展** 重新打开。已有同版本扩展时沿用原包。样例中的 `com.world.framework.jobs.tgz` 也可用于本地安装。
+3. 使用 `#main` 的项目先更新基础包，再对 Jobs 包单独点击 **Update**，确认两者版本一致。使用固定标签时，两包都保留指定版本。需要手动添加 Jobs 时仍可使用以下 Git 地址。
+
+    https://github.com/zengJami/World-FrameWork-Release.git?path=/Extensions~/com.world.framework.jobs#main
+
+默认串行。安装或更新都不会覆盖已有的 `WorldServices.ScannerFactory`。需要并行筛选整数期限时，在驱动器打开会话前设置 `WorldServices.ScannerFactory = () => new JobDueScanner()`，并在 `WorldSessionDriver` 勾选 **Use Registered Scanner**。相关命名空间为 `WorldFramework.Unity` 和 `WorldFramework.Unity.Jobs`。
 
 ## 接入项目
 
