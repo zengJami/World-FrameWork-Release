@@ -1,7 +1,7 @@
 {
   "name": "com.world.framework.jobs",
   "displayName": "World-FrameWork Jobs (DLL)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "unity": "2022.3",
   "repository": {
     "type": "git",
@@ -9,7 +9,7 @@
   },
   "description": "Optional integer deadline filtering for World-FrameWork. 可选的整数到期批量筛选，正式确认仍由会话处理。",
   "dependencies": {
-    "com.world.framework": "0.2.1",
+    "com.world.framework": "0.2.2",
     "com.unity.collections": "1.2.4",
     "com.unity.burst": "1.8.21"
   },
