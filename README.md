@@ -10,7 +10,7 @@
 
 今后选中 **World-FrameWork (DLL)**，点击右上角 **Update**，即可获取发行仓库 `main` 分支的最新提交。Unity 会在 `Packages/packages-lock.json` 记录实际安装的提交。请将此文件和 `Packages/manifest.json` 一起纳入版本管理。
 
-如需固定版本，将地址末尾的 `#main` 换为 `#v0.2.3` 等已发布标签。**Update** 只会检查所选标签。也可下载 GitHub Releases 的 `.tgz`，通过 **Add package from tarball** 安装。
+如需固定版本，将地址末尾的 `#main` 换为 `#v0.4.0` 等已发布标签。**Update** 只会检查所选标签。也可下载 GitHub Releases 的 `.tgz`，通过 **Add package from tarball** 安装。
 
 ## 从 Samples 安装 Jobs 扩展
 

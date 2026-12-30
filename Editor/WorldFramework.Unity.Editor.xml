@@ -86,7 +86,7 @@
       <summary>显示只读身份、可撤销的配置项、升级差异和隔离试配入口。</summary>
     </member>
     <member name="T:WorldFramework.Unity.Editor.WorldLibrary">
-      <summary>项目范围的五类定义库，直接复用资产 Inspector。</summary>
+      <summary>项目范围的定义库，直接复用资产 Inspector。</summary>
     </member>
     <member name="M:WorldFramework.Unity.Editor.WorldLibrary.Open">
       <summary>从 World 菜单或窗口菜单打开同一个定义库。</summary>

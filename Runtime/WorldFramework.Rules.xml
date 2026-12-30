@@ -16,8 +16,11 @@
     <member name="M:WorldFramework.Rules.AttributeSet.Define(System.String,System.Decimal,System.Decimal,System.Decimal,System.String,System.Decimal)">
       <summary>登记基础值、上下限和可选父属性，允许后续补齐父项。</summary>
     </member>
+    <member name="M:WorldFramework.Rules.AttributeSet.DefineDerived(System.String,System.Decimal,System.Decimal,System.Decimal,System.ValueTuple{System.String,System.Decimal}[])">
+      <summary>多源派生按声明顺序加权，依赖的输入为各父项已经钳制的结果。</summary>
+    </member>
     <member name="M:WorldFramework.Rules.AttributeSet.SetBase(System.String,System.Decimal)">
-      <summary>覆盖本实例基础值，保留父链、钳制范围和现有来源修正。</summary>
+      <summary>修改基础值时同步清除依赖缓存。</summary>
     </member>
     <member name="M:WorldFramework.Rules.AttributeSet.Set(System.String,System.String,System.String,WorldFramework.Rules.ModifierKind,System.Decimal)">
       <summary>按属性、来源和稳定槽写入，重送相同组合只覆盖原值。</summary>
@@ -29,7 +32,7 @@
       <summary>读取最终钳制值，保持原有调用接口。</summary>
     </member>
     <member name="M:WorldFramework.Rules.AttributeSet.Explain(System.String)">
-      <summary>先检查完整父链，再从根到叶按来源顺序计算并逐级钳制，返回本级拆解。</summary>
+      <summary>用显式栈遍历依赖图，检测环和缺项。只缓存求值成功的不可变结果。</summary>
     </member>
     <member name="M:WorldFramework.Rules.DefinitionIndex.Build``1(``0[],System.Func{``0,System.String},System.String,WorldFramework.Contracts.ValidationReport)">
       <summary>按序数索引定义，报告缺失与重复 ID，保留首条以继续验证。</summary>

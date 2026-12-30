@@ -1,6 +1,6 @@
 # Jobs 扩展
 
-导入后点击 **安装**。如果错过提示，可从 **World → Jobs 扩展** 重新打开。基础包使用 Git 安装时，扩展沿用同一发行库及分支或版本标签。磁盘和压缩包安装使用本目录随附的 `com.world.framework.jobs.tgz`。Unity Package Manager 会解析 Collections 1.2.4 和 Burst 1.8.21，首次获取这两个依赖可能需要联网。
+导入后点击 **安装**。如果错过提示，可从 **World → Jobs 扩展** 重新打开。基础包使用 Git 安装时，扩展沿用同一发行库及分支或版本标签。本地源码使用同一仓库下的 `Extensions~/com.world.framework.jobs`。压缩包安装使用本目录随附的 `com.world.framework.jobs.tgz`。Unity Package Manager 会解析 Collections 1.2.4 和 Burst 1.8.21，首次获取这两个依赖可能需要联网。
 
 在 Package Manager 中确认 **World-FrameWork Jobs** 与基础包版本一致。已装独立扩展时不会再加载一份程序集。使用 Git 分支的项目以后先更新基础包，再对 Jobs 点击 **Update**。卸载请在 Package Manager 中移除 Jobs，删除示例目录不会卸载扩展。
 
@@ -24,4 +24,4 @@ WorldFramework.Unity.WorldServices.ScannerFactory =
     () => new WorldFramework.Unity.Jobs.JobDueScanner(useBurst: false, batchSize: 64);
 ```
 
-使用源码包和 asmdef 时，引用 `WorldFramework.Unity.Jobs` 和所需的框架程序集。DLL 包开启 Override References 时，添加对应的 DLL。只有整数期限筛选交给 Jobs，最终确认仍由会话执行。
+使用源码包和 asmdef 时，引用 `WorldFramework.Unity.Jobs` 和所需的框架程序集。DLL 包开启 Override References 时，添加对应的 DLL。上例只启用整数期限筛选。0.4.0 还可通过三参数构造函数 `new JobDueScanner(true, 64, 256)` 启用批量数值作业，最终确认仍由会话执行。

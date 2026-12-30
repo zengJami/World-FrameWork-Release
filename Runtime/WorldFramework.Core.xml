@@ -4,6 +4,93 @@
     <name>WorldFramework.Core</name>
   </assembly>
   <members>
+    <member name="T:WorldFramework.Core.MeterChange">
+      <summary>一次纯计量操作。整步数由调用者使用，账户只保留未满一步的分子。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.MeterChange.#ctor(WorldFramework.Core.Account,System.String,System.Int64,System.Int64,System.Int64,System.Int32)">
+      <summary>指定整数速率、经过的逻辑步长和每个整步所需的分子。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.RateChange">
+      <summary>一笔持续增减，单位、分母和符号约定与 ActionPlan.ApplyRate 相同。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.RateChange.#ctor(WorldFramework.Core.Account,WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.Int64,System.Int64,WorldFramework.Core.BoundaryMode,System.Decimal,System.Decimal,System.Int32)">
+      <summary>冻结一次速率运算的两个账户与边界条件。接触序号用于回执。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.ActionPlan">
+      <summary>单次行动的同步规则上下文。不暴露会话、内部集合或提交入口。回调结束后自动封闭。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.AccumulateMany(WorldFramework.Core.MeterChange[])">
+      <summary>批量推进独立计量并返回整步与余量。对同一计量的后续操作读取前一笔写入。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.AccumulateMany(System.ReadOnlySpan{WorldFramework.Core.MeterChange},System.Span{WorldFramework.Core.Progress})">
+      <summary>把计量结果写入调用方提供的缓冲区，返回有效数量。缓冲仅作草稿使用，整次提交成功后才能采用。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.ApplyRates(WorldFramework.Core.RateChange[])">
+      <summary>批量推进速率，候选统一按原顺序入账。共享余额可以顺序合并，共用计量字段时使用逐笔算法。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.ApplyRates(System.ReadOnlySpan{WorldFramework.Core.RateChange},System.Span{WorldFramework.Core.Quantity})">
+      <summary>把持续收支结果写入调用方提供的缓冲区，返回有效数量。缓冲仅作草稿使用，整次提交成功后才能采用。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Adjust(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,WorldFramework.Core.BoundaryMode,System.Decimal,System.Decimal,System.Int32)">
+      <summary>按操作选择拒绝或截断。正数入账、负数支出，返回有符号的实际变化量。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.EnsureAtLeast(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.Int32)">
+      <summary>只补足缺口，高于目标时保持原值。返回本次实际补给量。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Transfer(WorldFramework.Core.Account,WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,WorldFramework.Core.BoundaryMode,System.Decimal,System.Int32)">
+      <summary>先核对两端容量和单位，再等额转移。截断模式不会从来源扣掉接收方装不下的部分。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Distribute(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.ValueTuple{WorldFramework.Core.Account,System.Int32}[])">
+      <summary>按权重从同一账户分给多方，按传入顺序累计取整。任何一笔失败都撤销整次分配。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Distribute(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.ReadOnlySpan{System.ValueTuple{WorldFramework.Core.Account,System.Int32}},System.Span{System.Int64})">
+      <summary>把每个账户的分配结果写入有效前缀。任何一笔失败时宿主须丢弃整份草稿。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Absorb(System.String,WorldFramework.Core.Quantity,System.Int32,WorldFramework.Core.Account[])">
+      <summary>按优先顺序逐笔吸收，返回未吸收的剩余量。每一笔保留独立实扣记录。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Accumulate(WorldFramework.Core.Account,System.String,System.Int64,System.Int64,System.Int64,System.Int32)">
+      <summary>按时间、行动或事件累积整数分子，余量与同一批次的其他变化一并提交或撤销。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.ApplyRate(WorldFramework.Core.Account,WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.Int64,System.Int64,WorldFramework.Core.BoundaryMode,System.Decimal,System.Decimal,System.Int32)">
+      <summary>按同一方向累计整数或小数速率，整步入账。上限截断的整数部分不会混入下次的分子。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Calculate``2(System.String,``0)">
+      <summary>在当前已发布目录中调用一次具名公式。参数精度与返回类型完全由公式契约约定。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Read(WorldFramework.Contracts.LifeRef,WorldFramework.Core.BindingKind,System.String,WorldFramework.Core.ReadTime)">
+      <summary>绑定资源、属性或状态层数。读取加入正式提交的版本核对。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Apply(WorldFramework.Contracts.LifeRef,System.String,System.String,WorldFramework.Core.Change,System.Int32)">
+      <summary>写入单个候选，返回实际增减量。资源余额、层数、生命代际与单位沿用效果槽的约束。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Output(System.Int32,System.String,WorldFramework.Core.Quantity)">
+      <summary>发布一次接触的计算结果，不能由 WorldRequest.Inputs 覆盖。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Expand(System.Collections.Generic.IDictionary{System.String,WorldFramework.Core.Quantity},System.Collections.Generic.IEnumerable{WorldFramework.Core.Contact})">
+      <summary>发布整次行动的计算结果及动态接触，保留原始主目标和请求输入。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Explain(System.String,WorldFramework.Core.Quantity,System.Int32)">
+      <summary>为自定义公式补充具名中间值或舍入前后值，关闭采样时不生成字符串。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Sample(WorldFramework.Contracts.LifeRef,System.Int32,System.String)">
+      <summary>采样外部字段并加入批次读取依赖，多分支同键共用一次采样。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Time(System.String)">
+      <summary>显式声明使用的命名时钟，确认前会检查它是否仍处于该时点。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Reserve(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.Int32)">
+      <summary>以本次请求号作为凭据，每个所有者最多预付一笔。预付立即从可用余额扣除。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Refund(WorldFramework.Contracts.LifeRef,System.String,System.String,WorldFramework.Core.Quantity,System.Int32)">
+      <summary>退还未核销部分，超出剩余预付款时整批拒绝。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ActionPlan.Settle(WorldFramework.Contracts.LifeRef,System.String,System.String,WorldFramework.Core.Quantity,System.Int32)">
+      <summary>确认消费已预付的金额，只减少可退额度，不重复扣费。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.ProgramHandler">
+      <summary>仅在准备批次时调用。规则按上下文操作暂存世界，游戏参数由本会话的输入提供者提供。</summary>
+    </member>
     <member name="T:WorldFramework.Core.IDueScanner">
       <summary>可选的只读到期过滤后端。结果只含输入下标，不能持有会话对象。</summary>
     </member>
@@ -11,7 +98,31 @@
       <summary>写出所有不晚于指定时刻的下标，容量不足时返回失败，禁止截断。</summary>
     </member>
     <member name="T:WorldFramework.Core.PreparedBatch">
-      <summary>仅持有候选，提交前不允许外部修改读写集合、来源或内容。</summary>
+      <summary>准备好的只读预结算。读操作不会发出回执、推进时钟或再次执行效果。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.Trace">
+      <summary>详细采样时读取本次暂存运算的解释，不随正式回执永久缓存。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.JobItems">
+      <summary>本次求值中经后端计算并通过核验的整数行数。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.JobFallbacks">
+      <summary>后端异常或输出无效而退回原有算法的批次数，正常选用串行不计入。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.PreviousReceipt">
+      <summary>幂等重送时返回原回执，无新候选，不能把当前余额解释为当年的预结算。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.IsCurrent">
+      <summary>仅检查是否仍待提交且读集、阶段和时钟有效。最终策略仍在提交时核验。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.PreparedBatch.Facts">
+      <summary>按接触与执行顺序冻结未发布事实。Order 从零起，Version 固定为零，提交不改写快照。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.PreparedBatch.Output(System.String,System.Int32)">
+      <summary>检查已计算的整次行动或单个接触结果。不会执行公式或读取外部参数。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.PreparedBatch.View(WorldFramework.Contracts.LifeRef,WorldFramework.Core.ReadTime)">
+      <summary>只读已追踪的生命。实体版本为本批读取时的版本，提交或过期后仍可检查历史候选。</summary>
     </member>
     <member name="M:WorldFramework.Core.Quantity.#ctor(System.Decimal,System.String)">
       <summary>将精确值与单位绑定，数值相同也不允许跨单位隐式替换。</summary>
@@ -45,6 +156,18 @@
     </member>
     <member name="T:WorldFramework.Core.CapabilityRegistry">
       <summary>处理器应当无状态。注册时复制契约，发布后另存一份映射。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.CapabilityRegistry.Program(System.String,WorldFramework.Core.ProgramHandler)">
+      <summary>按稳定名称注册同一请求内的动态规则。静态效果槽在规则完成后依序执行。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.CapabilityRegistry.NumericProgram(System.String,WorldFramework.Core.NumericProgramHandler)">
+      <summary>同一受限程序既可以走普通回执，也可由数值流调用。短期上下文不能保留到下一次计算。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.CapabilityRegistry.Formula``2(System.String,System.Func{``0,``1})">
+      <summary>注册强类型公式。保留参数本身的精度和舍入边界，只有效果写入才转换为带单位的数量。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.CapabilityRegistry.FormulaNames">
+      <summary>导出已注册公式名的副本，便于比对发布清单。</summary>
     </member>
     <member name="M:WorldFramework.Core.CapabilityRegistry.Condition(System.String,WorldFramework.Core.PredicateHandler,WorldFramework.Core.Parameter[])">
       <summary>注册只读条件。重复标识和错误参数契约会在装配时立即报告。</summary>
@@ -88,92 +211,50 @@
     <member name="T:WorldFramework.Core.EntityView">
       <summary>某一代生命已确认的独立视图，持有它不会订阅后续写入。</summary>
     </member>
-    <member name="T:WorldFramework.Core.ReplayPlan">
-      <summary>显式记录宿主输入，按相同的公开入口在独立会话运行。持久化格式由宿主选择。</summary>
+    <member name="T:WorldFramework.Core.IVersionedWorldInput">
+      <summary>可选的外部输入版本。值变更必须递增，读取版本本身须无副作用。</summary>
     </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.#ctor(System.String)">
-      <summary>固定会话令牌，使回放中的完整代际标识可以逐项比较。</summary>
+    <member name="M:WorldFramework.Core.NumericField.#ctor(WorldFramework.Core.BindingKind,System.String,System.String)">
+      <summary>选择要锁定的资源、属性或该实体上的状态总层数。</summary>
     </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Create(System.Int32,WorldFramework.Core.EntitySeed)">
-      <summary>冻结装配数据，避免原始配置在录制后继续影响回放。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Exit(WorldFramework.Contracts.LifeRef)">
-      <summary>加入明确的退场输入，保留旧代际。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Submit(WorldFramework.Core.WorldRequest)">
-      <summary>加入一个已经冻结的外部行动。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Schedule(WorldFramework.Core.WorldRequest,System.Int64)">
-      <summary>记录受理时刻与目标时钟上的绝对期限。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Advance(System.String,System.Int64)">
-      <summary>记录宿主的逻辑步，不依赖系统时间。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.SetPhase(System.String)">
-      <summary>固定阶段切换点。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Listen(WorldFramework.Core.Reaction)">
-      <summary>记录监听实例及其触发门槛。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Unlisten(System.String,System.String)">
-      <summary>记录监听撤销，以事件顺序复核后续响应。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayPlan.Record(WorldFramework.Core.WorldCatalog,WorldFramework.Core.IWorldInput,WorldFramework.Core.ICommitPolicy)">
-      <summary>运行一次并锁定实际查询结果、确认状态与完整事实序列。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.ReplayTape">
-      <summary>内存回放带只持有值输入与只读结果，验证时不调用原输入提供者。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.ReplayTape.Verify(WorldFramework.Core.WorldCatalog,WorldFramework.Core.ICommitPolicy)">
-      <summary>重放前比对定义版本，逐步核对输入顺序、结果、事实、来源和状态摘要。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.Contact">
-      <summary>一次行动中的一次接触。命中判断由宿主提供，顺序按接触序号固定。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.Contact.#ctor(System.Int32,WorldFramework.Contracts.LifeRef,System.Boolean)">
-      <summary>保留接触序号和完整目标身份，同一目标可参与多段。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.IWorldInput.Read(WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef,System.Int32,System.String)">
-      <summary>读取外部值，找不到时须返回失败。同一批次内相同查询只采样一次。</summary>
+    <member name="T:WorldFramework.Core.NumericSnapshot">
+      <summary>按需捕获的数值，不引用实体、输入提供者或场景。跨批次使用时不会回读旧实体。</summary>
     </member>
     <member name="T:WorldFramework.Core.WorldRequest">
       <summary>提交后不再读取调用方集合，防止排队期间的变更改写请求身份。</summary>
     </member>
+    <member name="M:WorldFramework.Core.WorldRequest.Operation(System.String,WorldFramework.Contracts.LifeRef,System.String,System.Collections.Generic.IDictionary{System.String,WorldFramework.Core.Quantity},System.Int32,System.String,System.String)">
+      <summary>仅有资源所有者的操作，无需虚构目标。逐项槽只在实际存在明细时运行。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldRequest.WithSnapshot(WorldFramework.Core.NumericSnapshot)">
+      <summary>将出手时锁定的数值绑定到副本。其余字段仍在新批次中读取。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldRequest.InGroup(System.String,System.Int32)">
+      <summary>为独立结算标记业务组号和段号。幂等性仍由请求号保证。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldRequest.WithSequence(System.String,System.Int64)">
+      <summary>返回使用流名和正序号作为唯一请求号的副本。请使用返回对象的 Id 查询回执。</summary>
+    </member>
     <member name="M:WorldFramework.Core.WorldRequest.#ctor(System.String,WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef,System.String,System.Int32,System.Collections.Generic.IDictionary{System.String,WorldFramework.Core.Quantity},System.String,System.String,System.Collections.Generic.IEnumerable{WorldFramework.Core.Contact})">
       <summary>创建单目标请求。多段行动可显式传入接触列表，首项必须与目标一致。</summary>
     </member>
-    <member name="T:WorldFramework.Core.EntitySeed">
-      <summary>新实体一次性装配。只在创建时读取，绑定和恢复不会重放。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.WorldFact">
-      <summary>一次已确认变化。版本号和批内顺序共同组成事实身份。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.IWorldObserver">
-      <summary>提交观测接口，默认没有监听器。实现方不得在回调中直接写入会话。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.IWorldObserver.Recorded(WorldFramework.Core.WorldSession,System.String,WorldFramework.Contracts.Result{WorldFramework.Core.Receipt},System.Boolean,System.Int64)">
-      <summary>在统一提交点记录成功、拒绝和重送；此时可以读取已确认快照。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.Reaction">
-      <summary>监听槽按实例与槽号唯一绑定。每条匹配的已确认事实最多派发一次。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.Reaction.#ctor(System.String,System.String,WorldFramework.Core.FactKind,System.String,WorldFramework.Core.DefinitionRef,System.Nullable{WorldFramework.Contracts.LifeRef},System.Nullable{System.Decimal})">
-      <summary>可选绑定监听拥有者及从下方跨过的阈值，避免对已达标值重复触发。</summary>
-    </member>
-    <member name="T:WorldFramework.Core.WorldCatalog">
-      <summary>一次发布对应一张不可变的定义表和一组固定的处理器。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.WorldCatalog.Publish(System.Collections.Generic.IEnumerable{WorldFramework.Core.Definition},WorldFramework.Core.CapabilityRegistry,System.String,WorldFramework.Contracts.ValidationReport)">
-      <summary>发布前完整验证所有行。任一错误均不返回局部目录。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.WorldCatalog.Definitions">
-      <summary>按稳定 ID 给出全部定义副本，用于录制时固定字段含义和版本。</summary>
-    </member>
-    <member name="M:WorldFramework.Core.WorldCatalog.Find(System.String)">
-      <summary>公开可编辑的副本，草稿回写或修改不会影响已运行的会话。</summary>
-    </member>
     <member name="T:WorldFramework.Core.WorldSession">
       <summary>在单一所有者线程推进。跨线程后端只处理数值快照，统一回到此处提交。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldSession.Capture(WorldFramework.Contracts.LifeRef,WorldFramework.Core.NumericField[])">
+      <summary>只冻结选中的已确认值，校验重复别名与字段类型。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldSession.PreviewAlternatives(WorldFramework.Core.WorldRequest[])">
+      <summary>同一请求号的互斥候选共享外部采样。确认任一结果后，其余内容不能覆盖该请求。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldSession.EnableReceiptWindow(System.Int32)">
+      <summary>首次受理请求前可启用滑动窗口。无序字符串请求仍全量保存。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldSession.OpenNumericStream(WorldFramework.Core.WorldRequest,System.Int32)">
+      <summary>打开一个仅用于同步数值结算的操作模板。名称在流存续期间独占，普通请求和排队不能复用该 ID。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldSession.Balance(WorldFramework.Core.Account)">
+      <summary>读取当前已确认余额而不构造视图。返回的数量和单位均为独立的值。</summary>
     </member>
     <member name="M:WorldFramework.Core.WorldSession.PendingFor(WorldFramework.Contracts.LifeRef)">
       <summary>查询某代生命尚未执行的请求数，供只读面板显示。</summary>
@@ -226,6 +307,12 @@
     <member name="M:WorldFramework.Core.WorldSession.Prepare(WorldFramework.Core.WorldRequest)">
       <summary>生成未提交的候选。相同请求只读原回执，冲突请求不覆盖旧记录。</summary>
     </member>
+    <member name="M:WorldFramework.Core.WorldSession.Preview(WorldFramework.Core.WorldRequest)">
+      <summary>
+            只读预结算。成功后可直接 Commit 同一候选，或丢弃。失败、冲突和重送也不登记回执、
+            不占用请求 ID、不通知观察者。外部输入及行动程序须只写本次草稿。
+            </summary>
+    </member>
     <member name="M:WorldFramework.Core.WorldSession.Commit(WorldFramework.Core.PreparedBatch)">
       <summary>只允许创建候选的会话提交，确认完成后从队列迭代执行响应。</summary>
     </member>
@@ -234,6 +321,207 @@
     </member>
     <member name="M:WorldFramework.Core.WorldSession.Snapshot">
       <summary>按需建立完整复核基线。正常推进和关闭录制时不调用此方法。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericJobKinds">
+      <summary>可按宿主实测选择不同的数值负载。期限筛选保留单独的原有入口。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.IWorldJobBackend">
+      <summary>可选会话后端。只接收值类型快照，返回前必须结束对两份缓冲区的访问。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.IWorldJobBackend.Execute(WorldFramework.Core.NumericWork[],System.Int32,WorldFramework.Core.NumericCandidate[])">
+      <summary>计算前 count 行，每个作业只写同下标的一个结果，不得重排或保留输入。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericWork">
+      <summary>单行独立整数运算。所有者、字段、单位、授权、来源与时点留在会话。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericWork.#ctor(WorldFramework.Core.NumericWorkKind,System.Int64,System.Int64,System.Int64,System.Int64)">
+      <summary>进度使用整数分子与正分母，余额加扣使用非负金额。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.NumericWork.Supported">
+      <summary>在乘法或加法发生前检查范围。更大的中间值由原精确路径处理。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericWork.Evaluate(System.Int32)">
+      <summary>纯整数内核，由普通 C#、工作线程与 Burst 作业共用。无效行输出无效标记。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericCandidate">
+      <summary>计算结果只含位置、结算后余额或整步数，以及未扣金额或分子余量。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericCandidate.#ctor(System.Int32,System.Int64,System.Int64)">
+      <summary>序号偏移一位，未写入的默认值不能通过首行校验。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.Account">
+      <summary>一个有单位的数值账户。单位从实际余额取得，不允许隐式换算。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.Account.#ctor(WorldFramework.Contracts.LifeRef,System.String)">
+      <summary>指定资源的所有者及字段。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.Progress">
+      <summary>整步数量和未满一步的整数分子。比例分母由调用方固定。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericMath.Accumulate(System.Int64,System.Int64,System.Int64,System.Int64)">
+      <summary>按整数逻辑步推进速率或事件计量。先求余再整除，避免无限小数累积和逐帧截断。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericMath.Allocate(System.Int64,System.Int32[])">
+      <summary>非负整数总额按累计权重四舍五入后作差。不会因逐段取整而漏记或多记。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericMath.Split(System.Double,System.Func{System.Double,System.Int64},System.Double[])">
+      <summary>对未舍入原值的累计比例分别执行宿主算法，返回每段差值。适合需要特定精度和减免顺序的公式。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericProgramHandler">
+      <summary>可同时用于普通操作与同步数值流的资源程序。不能把短期上下文捕获到回调之外。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericPlan">
+      <summary>只提供值读取与资源收支。不能保存内部 ActionPlan、变更属性状态或直接提交。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.Read(WorldFramework.Core.Account,WorldFramework.Core.ReadTime)">
+      <summary>查询初始余额或同批内上一笔写入的数量。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.Adjust(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,WorldFramework.Core.BoundaryMode,System.Decimal,System.Decimal,System.Int32)">
+      <summary>按上下界增减余额，返回实际变化。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.Transfer(WorldFramework.Core.Account,WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,WorldFramework.Core.BoundaryMode,System.Decimal,System.Int32)">
+      <summary>同批等额收支，不会只完成其中一端。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.Accumulate(WorldFramework.Core.Account,System.String,System.Int64,System.Int64,System.Int64,System.Int32)">
+      <summary>累计一次逻辑进度，整步与余量均按整数处理。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.ApplyRate(WorldFramework.Core.RateChange@)">
+      <summary>按调用顺序结算一笔持续收支。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.AccumulateMany(System.ReadOnlySpan{WorldFramework.Core.MeterChange},System.Span{WorldFramework.Core.Progress})">
+      <summary>批量计量。输出缓冲由宿主持有，只能在整批成功后采用。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.ApplyRates(System.ReadOnlySpan{WorldFramework.Core.RateChange},System.Span{WorldFramework.Core.Quantity})">
+      <summary>批量持续收支。输出缓冲由宿主持有，只能在整批成功后采用。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericPlan.Distribute(WorldFramework.Core.Account,System.String,WorldFramework.Core.Quantity,System.ReadOnlySpan{System.ValueTuple{WorldFramework.Core.Account,System.Int32}},System.Span{System.Int64})">
+      <summary>按累计权重有序分配。输出缓冲由宿主持有，只能在整批成功后采用。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericFact">
+      <summary>一条可独立保存的数值事实。余额、申请量和接触序号与普通 WorldFact 采用相同口径。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericReceipt">
+      <summary>数值流的短期回执。元数据可长期保留，事实只在该流下一次成功确认前可读。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericReceipt.Fact(System.Int32)">
+      <summary>返回一条独立的值。过期或已关闭时拒绝访问，不会读到复用后的下一笔。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericReceipt.CopyTo(System.Span{WorldFramework.Core.NumericFact})">
+      <summary>复制到宿主自己的缓冲区。目标过小时不会只写前半段。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.NumericStream">
+      <summary>单个冻结操作的同步数值流。会话线程独占，仅保留最近一次成功确认的事实。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericStream.WarmUp">
+      <summary>用当前输入试算一次，预留实际触及的写入及作业缓冲，返回事实数。不会确认、消费序号或替换最新回执。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericStream.Submit(System.Int64)">
+      <summary>序号须为正且递增。重送最近的成功序号返回原结果，失败不消耗序号。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.NumericStream.Dispose">
+      <summary>关闭流后所有短期回执过期。已复制的值及普通回执继续有效。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.ReplayPlan">
+      <summary>显式记录宿主输入，按相同的公开入口在独立会话运行。持久化格式由宿主选择。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.#ctor(System.String)">
+      <summary>固定会话令牌，使回放中的完整代际标识可以逐项比较。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.EnableReceiptWindow(System.Int32)">
+      <summary>记录序号窗口，回放时沿用相同淘汰边界。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Create(System.Int32,WorldFramework.Core.EntitySeed)">
+      <summary>冻结装配数据，避免原始配置在录制后继续影响回放。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Exit(WorldFramework.Contracts.LifeRef)">
+      <summary>加入明确的退场输入，保留旧代际。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Submit(WorldFramework.Core.WorldRequest)">
+      <summary>加入一个已经冻结的外部行动。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Schedule(WorldFramework.Core.WorldRequest,System.Int64)">
+      <summary>记录受理时刻与目标时钟上的绝对期限。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Advance(System.String,System.Int64)">
+      <summary>记录宿主的逻辑步，不依赖系统时间。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.SetPhase(System.String)">
+      <summary>固定阶段切换点。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Listen(WorldFramework.Core.Reaction)">
+      <summary>记录监听实例及其触发门槛。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Unlisten(System.String,System.String)">
+      <summary>记录监听撤销，以事件顺序复核后续响应。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.Record(WorldFramework.Core.WorldCatalog,WorldFramework.Core.IWorldInput,WorldFramework.Core.ICommitPolicy)">
+      <summary>运行一次并锁定实际查询结果、确认状态与完整事实序列。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayPlan.RecordWithJobs(WorldFramework.Core.WorldCatalog,System.Func{WorldFramework.Core.IWorldJobBackend},WorldFramework.Core.IWorldInput,WorldFramework.Core.ICommitPolicy)">
+      <summary>使用一个独立后端录制，回放带只保留输入和结果，不保留后端或作业缓冲。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.ReplayTape">
+      <summary>内存回放带只持有值输入与只读结果，验证时不调用原输入提供者。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayTape.Verify(WorldFramework.Core.WorldCatalog,WorldFramework.Core.ICommitPolicy)">
+      <summary>重放前比对定义版本，逐步核对输入顺序、结果、事实、来源和状态摘要。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.ReplayTape.VerifyWithJobs(WorldFramework.Core.WorldCatalog,System.Func{WorldFramework.Core.IWorldJobBackend},WorldFramework.Core.ICommitPolicy)">
+      <summary>用新的后端逐步复核录制带。目录不匹配时不创建任何作业资源。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.Contact">
+      <summary>一次行动中的一次接触。命中判断由宿主提供，顺序按接触序号固定。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.Contact.#ctor(System.Int32,WorldFramework.Contracts.LifeRef,System.Boolean)">
+      <summary>保留接触序号和完整目标身份，同一目标可参与多段。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.Contact.#ctor(System.Int32,WorldFramework.Contracts.LifeRef,System.Boolean,WorldFramework.Contracts.LifeRef)">
+      <summary>指定该笔的数值来源，费用与操作授权仍属于原始发起者。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.IWorldInput.Read(WorldFramework.Contracts.LifeRef,WorldFramework.Contracts.LifeRef,System.Int32,System.String)">
+      <summary>读取外部值，找不到时须返回失败。同一批次内相同查询只采样一次。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.EntitySeed">
+      <summary>新实体一次性装配。只在创建时读取，绑定和恢复不会重放。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.WorldFact">
+      <summary>一次已确认变化。版本号和批内顺序共同组成事实身份。</summary>
+    </member>
+    <member name="P:WorldFramework.Core.WorldFact.Requested">
+      <summary>资源操作申请的绝对量，截断前记录。其他事实为空。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.IWorldObserver">
+      <summary>提交观测接口，默认没有监听器。实现方不得在回调中直接写入会话。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.IWorldObserver.Recorded(WorldFramework.Core.WorldSession,System.String,WorldFramework.Contracts.Result{WorldFramework.Core.Receipt},System.Boolean,System.Int64)">
+      <summary>在统一提交点记录成功、拒绝和重送；此时可以读取已确认快照。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.Reaction">
+      <summary>监听槽按实例与槽号唯一绑定。每条匹配的已确认事实最多派发一次。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.Reaction.#ctor(System.String,System.String,WorldFramework.Core.FactKind,System.String,WorldFramework.Core.DefinitionRef,System.Nullable{WorldFramework.Contracts.LifeRef},System.Nullable{System.Decimal})">
+      <summary>可选绑定监听拥有者及从下方跨过的阈值，避免对已达标值重复触发。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.Reservation">
+      <summary>当前生命尚未核销的预付金额。与可淘汰的诊断回执分离。</summary>
+    </member>
+    <member name="T:WorldFramework.Core.WorldCatalog">
+      <summary>一次发布对应一张不可变的定义表和一组固定的处理器。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldCatalog.Publish(System.Collections.Generic.IEnumerable{WorldFramework.Core.Definition},WorldFramework.Core.CapabilityRegistry,System.String,WorldFramework.Contracts.ValidationReport)">
+      <summary>发布前完整验证所有行。任一错误均不返回局部目录。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldCatalog.Definitions">
+      <summary>按稳定 ID 给出全部定义副本，用于录制时固定字段含义和版本。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldCatalog.FormulaNames">
+      <summary>按标识顺序返回发布时冻结的公式清单。调用方可自由修改返回的副本。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldCatalog.Calculate``2(System.String,``0)">
+      <summary>在已发布的目录上查询纯公式。只传入宿主快照，不打开会话、不生成候选。未知公式或签名不符时抛出异常。</summary>
+    </member>
+    <member name="M:WorldFramework.Core.WorldCatalog.Find(System.String)">
+      <summary>公开可编辑的副本，草稿回写或修改不会影响已运行的会话。</summary>
     </member>
     <member name="T:WorldFramework.Core.ICommitPolicy">
       <summary>宿主可以拒绝整批候选，但不能通过此接口修改候选或已确认数据。</summary>

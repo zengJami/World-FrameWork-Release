@@ -1,7 +1,7 @@
 {
   "name": "com.world.framework",
   "displayName": "World-FrameWork (DLL)",
-  "version": "0.2.3",
+  "version": "0.4.0",
   "unity": "2022.3",
   "repository": {
     "type": "git",
@@ -17,7 +17,7 @@
   "samples": [
     {
       "displayName": "Jobs 扩展",
-      "description": "导入后确认安装可选的 Jobs 整数期限筛选扩展。含同版 UPM 包及使用示例，可从 World → Jobs 扩展重新打开。",
+      "description": "导入后确认安装同版 Jobs 数值结算与整数期限筛选扩展，可从 World → Jobs 扩展重新打开。",
       "path": "Samples~/Jobs"
     }
   ],

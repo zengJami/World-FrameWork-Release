@@ -35,13 +35,13 @@
       <summary>仅编辑器允许替换目录内容。验证失败时完整保留旧版本。</summary>
     </member>
     <member name="T:WorldFramework.Unity.WorldDefinitionAsset">
-      <summary>单项草稿，五类 Inspector 与定义库直接编辑相同的序列化字段。</summary>
+      <summary>单项草稿，Inspector 与定义库直接编辑相同的序列化字段。</summary>
     </member>
     <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Initialize(WorldFramework.Core.DefinitionKind,System.String,WorldFramework.Unity.WorldDefinitionAsset,System.Boolean)">
       <summary>从空白、独立副本或模板建立新身份，保留原槽 ID 及引用。</summary>
     </member>
     <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Section(WorldFramework.Core.DefinitionKind)">
-      <summary>提供该类型唯一生效的配置区，技能与攻击共用行动槽。</summary>
+      <summary>提供该类型唯一生效的配置区，数值操作、技能与攻击共用行动槽。</summary>
     </member>
     <member name="M:WorldFramework.Unity.WorldDefinitionAsset.Mode(System.String)">
       <summary>读取字段覆盖状态。空白定义直接使用本地字段，模板派生项默认继承。</summary>
